@@ -8,7 +8,7 @@ function navigate(path) {
 }
 
 function Brand() {
-  return <div className="brand" aria-label="Toyota Kirloskar Motor"><span className="brand-symbol" aria-hidden="true"><i /><i /><i /></span><span className="brand-name"><strong>TOYOTA</strong><small>KIRLOSKAR MOTOR</small></span></div>;
+  return <div className="brand" aria-label="DiagnostiqAI"><span className="brand-name">DiagnostiqAI</span></div>;
 }
 
 function Shell({ children, authenticated = false }) {
@@ -28,7 +28,7 @@ function Shell({ children, authenticated = false }) {
       if (user) { sessionStorage.setItem("diagnostiqaiProfile", JSON.stringify(user)); setProfile(user); }
     }).catch(() => {});
   }, [authenticated]);
-  return <main className="page-shell"><header className="topbar"><Brand /><span className="product-label">MAINTENANCE INTELLIGENCE</span>{authenticated && <div className="profile-menu"><button className="profile-trigger" onClick={() => setOpen(!open)} aria-expanded={open}><span className="profile-avatar">{(profile?.username || "U").slice(0,1).toUpperCase()}</span>{profile?.username || "Account"}<span>⌄</span></button>{open && <div className="profile-dropdown"><strong>{profile?.username || "Account"}</strong><small>{profile?.role || ""}</small><button onClick={logout}>Log out</button></div>}</div>}</header>{children}<footer className="page-footer"><span>DIAGNOSTIQAI <i>·</i> MAINTENANCE ENGINEERING</span><span>TOYOTA KIRLOSKAR MOTOR</span></footer></main>;
+  return <main className="page-shell"><header className="topbar"><Brand /><span className="product-label">MAINTENANCE ENGINEERING</span>{authenticated && <div className="profile-menu"><button className="profile-trigger" onClick={() => setOpen(!open)} aria-expanded={open}><span className="profile-avatar">{(profile?.username || "U").slice(0,1).toUpperCase()}</span>{profile?.username || "Account"}<span>⌄</span></button>{open && <div className="profile-dropdown"><strong>{profile?.username || "Account"}</strong><small>{profile?.role || ""}</small><button onClick={logout}>Log out</button></div>}</div>}</header>{children}<footer className="page-footer"><span>DIAGNOSTIQAI <i>·</i> MAINTENANCE ENGINEERING</span><span>DIAGNOSTIQAI</span></footer></main>;
 }
 
 function LoginPage() {
@@ -62,7 +62,7 @@ function LoginPage() {
         {error && <div className="error-message" role="alert">{error}</div>}
         <button className="submit-button" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}<span aria-hidden="true">↗</span></button>
       </form>
-      <div className="login-link">New user? <a href="/register" onClick={event => { event.preventDefault(); navigate("/register"); }}>Sign up here</a></div><div className="form-bottom"><span>SECURE TEAM ACCESS</span><span>TKM · INDIA</span></div>
+      <div className="login-link">New user? <a href="/register" onClick={event => { event.preventDefault(); navigate("/register"); }}>Sign up here</a></div><div className="form-bottom"><span>SECURE TEAM ACCESS</span><span>DIAGNOSTIQAI</span></div>
     </div>
   </section></Shell>;
 }
@@ -85,7 +85,7 @@ function RegisterPage() {
     <div className="intro"><div className="eyebrow"><span /> BUILT FOR THE PEOPLE WHO KEEP US MOVING</div><h1>Keep every<br />line moving<span className="period">.</span></h1><p>One place to capture equipment issues, share knowledge, and get your operation back on track.</p><div className="intro-rule"><span /></div><div className="intro-foot"><span>01</span><span>RELIABILITY STARTS WITH A BETTER QUESTION</span></div></div>
     <div className="form-panel"><div className="form-topline"><span>DIAGNOSTIQAI</span><span>NEW ACCOUNT · 01</span></div><h2 id="signup-title">Create your account</h2><p className="form-subtitle">Join your team’s maintenance workspace.</p>
       <form onSubmit={submit} noValidate><label htmlFor="reg-username">Username</label><input id="reg-username" name="username" autoComplete="username" value={form.username} onChange={event => setForm(current => ({ ...current, username: event.target.value }))} placeholder="Your name or team ID" required maxLength={80} /><label htmlFor="email">Work email</label><input id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={event => setForm(current => ({ ...current, email: event.target.value }))} placeholder="name@company.com" required maxLength={254} /><label htmlFor="reg-password">Password</label><input id="reg-password" name="password" type="password" autoComplete="new-password" value={form.password} onChange={event => setForm(current => ({ ...current, password: event.target.value }))} placeholder="Create a strong password" required minLength={8} /><p className="password-hint">At least 8 characters, with uppercase, lowercase, a number and a symbol.</p>{error && <div className="error-message" role="alert">{error}</div>}<button className="submit-button" type="submit" disabled={busy}>{busy ? "Creating account…" : "Sign up"}<span aria-hidden="true">↗</span></button></form>
-      <div className="login-link">Already a user? <a href="/login" onClick={event => { event.preventDefault(); navigate("/login"); }}>Log in here</a></div><div className="form-bottom"><span>SECURE TEAM ACCESS</span><span>TKM · INDIA</span></div>
+      <div className="login-link">Already a user? <a href="/login" onClick={event => { event.preventDefault(); navigate("/login"); }}>Log in here</a></div><div className="form-bottom"><span>SECURE TEAM ACCESS</span><span>DIAGNOSTIQAI</span></div>
     </div>
   </section></Shell>;
 }
@@ -102,3 +102,4 @@ export default function App() {
   if (path === "/home") return <Destination admin={false} />;
   return <RegisterPage />;
 }
+
