@@ -11,8 +11,24 @@ function Brand() {
   return <div className="brand" aria-label="Toyota Kirloskar Motor"><span className="brand-symbol" aria-hidden="true"><i /><i /><i /></span><span className="brand-name"><strong>TOYOTA</strong><small>KIRLOSKAR MOTOR</small></span></div>;
 }
 
-function Shell({ children }) {
-  return <main className="page-shell"><header className="topbar"><Brand /><span className="product-label">MAINTENANCE INTELLIGENCE</span></header>{children}<footer className="page-footer"><span>DIAGNOSTIQAI <i>·</i> MAINTENANCE ENGINEERING</span><span>TOYOTA KIRLOSKAR MOTOR</span></footer></main>;
+function Shell({ children, authenticated = false }) {
+  const [profile, setProfile] = useState(() => JSON.parse(sessionStorage.getItem("diagnostiqaiProfile") || "null"));
+  const [open, setOpen] = useState(false);
+  async function logout() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/logout`, { method: "POST", credentials: "include" });
+      if (!response.ok) throw new Error("Logout failed. Please try again.");
+      sessionStorage.removeItem("diagnostiqaiProfile");
+      navigate("/login");
+    } catch (error) { window.alert(error.message); }
+  }
+  useEffect(() => {
+    if (!authenticated) return;
+    fetch(`${API_BASE_URL}/api/users/me`, { credentials: "include" }).then(r => r.ok ? r.json() : null).then(user => {
+      if (user) { sessionStorage.setItem("diagnostiqaiProfile", JSON.stringify(user)); setProfile(user); }
+    }).catch(() => {});
+  }, [authenticated]);
+  return <main className="page-shell"><header className="topbar"><Brand /><span className="product-label">MAINTENANCE INTELLIGENCE</span>{authenticated && <div className="profile-menu"><button className="profile-trigger" onClick={() => setOpen(!open)} aria-expanded={open}><span className="profile-avatar">{(profile?.username || "U").slice(0,1).toUpperCase()}</span>{profile?.username || "Account"}<span>⌄</span></button>{open && <div className="profile-dropdown"><strong>{profile?.username || "Account"}</strong><small>{profile?.role || ""}</small><button onClick={logout}>Log out</button></div>}</div>}</header>{children}<footer className="page-footer"><span>DIAGNOSTIQAI <i>·</i> MAINTENANCE ENGINEERING</span><span>TOYOTA KIRLOSKAR MOTOR</span></footer></main>;
 }
 
 function LoginPage() {
@@ -31,6 +47,7 @@ function LoginPage() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Unable to sign in. Check your username and password.");
+      sessionStorage.setItem("diagnostiqaiProfile", JSON.stringify({ username: result.username, role: result.role }));
       navigate(String(result.role).toUpperCase() === "ADMIN" ? "/admin" : "/home");
     } catch (err) { setError(err.message || "Unable to reach the service. Please try again."); }
     finally { setBusy(false); }
@@ -74,7 +91,7 @@ function RegisterPage() {
 }
 
 function Destination({ admin }) {
-  return <Shell><section className="login-placeholder"><div className="eyebrow"><span /> DIAGNOSTIQAI · {admin ? "ADMIN" : "EMPLOYEE"}</div><h1>{admin ? "Admin<br/>dashboard" : "Welcome<br/>to your workspace"}<span className="period">.</span></h1><p>Sign in was successful. Your {admin ? "admin dashboard" : "customer home"} is ready for the next feature.</p><button className="submit-button" onClick={() => navigate("/login")}>Back to sign in <span aria-hidden="true">↗</span></button></section></Shell>;
+  return <Shell authenticated><section className="login-placeholder"><div className="eyebrow"><span /> DIAGNOSTIQAI · {admin ? "ADMIN" : "EMPLOYEE"}</div><h1>{admin ? "Admin<br/>dashboard" : "Welcome<br/>to your workspace"}<span className="period">.</span></h1><p>Sign in was successful. Your {admin ? "admin dashboard" : "customer home"} is ready for the next feature.</p><button className="submit-button" onClick={() => navigate("/login")}>Back to sign in <span aria-hidden="true">↗</span></button></section></Shell>;
 }
 
 export default function App() {
